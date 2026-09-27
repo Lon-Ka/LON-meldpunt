@@ -131,7 +131,7 @@ tr:last-child td{border-bottom:none}tr:hover td{background:var(--blauw-bg)}
 </style>
 
 <script>
-// Verplicht gebruik via MijnDigiKAntoor portaal
+// Verplicht gebruik via MijnDigiKantoor portaal
 if (window.self === window.top) {
     document.addEventListener('DOMContentLoaded', function() {
         document.body.innerHTML = `
@@ -149,7 +149,7 @@ if (window.self === window.top) {
                     Toegang via portaal vereist
                 </h2>
                 <p style="margin:0 0 28px; color:#6B7A8D; max-width:360px; line-height:1.5;">
-                    Deze applicatie is enkel beschikbaar via het MijnDigiKAntoor portaal.
+                    Deze applicatie is enkel beschikbaar via het MijnDigiKantoor portaal.
                 </p>
                 <a href="https://lon-ka.github.io/LON-portaal/"
                    style="display:inline-flex; align-items:center; gap:10px;
@@ -177,7 +177,7 @@ if (window.self === window.top) {
         </svg>
         <h2 style="margin:0 0 8px;font-size:1.4rem;color:#1C2B3A;">Toegang via portaal vereist</h2>
         <p style="margin:0 0 28px;color:#6B7A8D;max-width:360px;line-height:1.5;">
-          Deze applicatie is enkel beschikbaar via het MijnDigiKAntoor portaal.
+          Deze applicatie is enkel beschikbaar via het MijnDigiKantoor portaal.
         </p>
         <a href="https://lon-ka.github.io/LON-portaal/"
            style="display:inline-flex;align-items:center;gap:10px;padding:14px 28px;
@@ -209,7 +209,7 @@ window.addEventListener('message', function(event) {
     <div class="login-ic">🛡</div>
     <div class="login-t">LON-Meldpunt 2026</div>
     <div class="login-s">Digitaal meldpunt voor Scholengroep Londerzeel BaO.<br>Meld aan met jouw Microsoft 365-schoolaccount.</div>
-    <div class="login-scholen">Het Kiezeltje · De Kei · 't Mulderke</div>
+    <div class="login-scholen">Het Centrumschool · Kouterschool · School Ter Elst</div>
     <button class="btn btn-p" style="width:100%;justify-content:center;font-size:13px;padding:9px 0" onclick="login()">Aanmelden met Microsoft 365</button>
     <p style="margin-top:12px;font-size:10.5px;color:#aab"><a href="gdpr.html" style="color:var(--blauw-l)">Privacy & GDPR-informatie</a></p>
   </div>
@@ -235,9 +235,10 @@ window.addEventListener('message', function(event) {
   <div class="role-bar">
     <div class="role-top"><div class="av" id="i-av">?</div><div><div class="rn" id="i-naam">—</div><div class="rs" id="i-school">—</div></div></div>
     <select class="rsel" id="i-school-sel" onchange="changeSchool(this.value)">
-      <option value="hk">Het Kiezeltje</option>
-      <option value="dk">De Kei</option>
-      <option value="tm">'t Mulderke</option>
+      <option value="csl">Centrumschool — Lijsterstraat</option>
+      <option value="css">Centrumschool — Stationsstraat</option>
+      <option value="ko">Kouterschool</option>
+      <option value="te">School Ter Elst</option>
     </select>
     <button class="btn btn-sm" style="width:100%;justify-content:center;margin-top:4px" onclick="logout()">Afmelden</button>
   </div>
@@ -256,7 +257,7 @@ window.addEventListener('message', function(event) {
       <div class="alert al-b"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:1px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Persoonsgegevens worden verwerkt conform GDPR/AVG. Vertrouwelijke meldingen zijn enkel zichtbaar voor bevoegde personen. <a onclick="window.open('gdpr.html','_blank')">Meer info</a></span></div>
       <div class="fsec" style="margin-bottom:14px"><div class="fsec-t">Jouw school</div>
         <div class="frow"><div class="ff"><label>School / vestiging</label>
-          <select id="school-form"><option value="hk">Het Kiezeltje</option><option value="dk">De Kei</option><option value="tm">'t Mulderke</option></select>
+          <select id="school-form"><option value="csl">Centrumschool — Lijsterstraat</option><option value="css">Centrumschool — Stationsstraat</option><option value="ko">Kouterschool</option><option value="te">School Ter Elst</option></select>
         </div></div>
       </div>
       <div class="tsl lv">🛡 Veiligheid</div>
@@ -284,7 +285,7 @@ window.addEventListener('message', function(event) {
     <div id="form-AO" class="form-body" style="display:none">
       <div class="alert al-a">⚠️ Arbeidsongeval — AGODI-aangifte vereist binnen 8 kalenderdagen indien arts geraadpleegd.</div>
       <div class="fsec"><div class="fsec-t">Basisgegevens</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Datum</label><input type="date" id="ao-datum"></div><div class="ff"><label>Tijdstip</label><input type="time" value="09:00"></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Datum</label><input type="date" id="ao-datum"></div><div class="ff"><label>Tijdstip</label><input type="time" value="09:00"></div></div>
         <div class="frow"><div class="ff"><label>Naam personeelslid</label><input type="text" id="ao-naam" placeholder="Voornaam Naam"><div class="fnote">🔒 Persoonsgegevens — versleuteld opgeslagen</div></div><div class="ff"><label>Functie</label><select><option>Leerkracht</option><option>Zorgleerkracht</option><option>Directie</option><option>Onderhoud</option><option>Administratie</option><option>Andere</option></select></div></div>
         <div class="frow"><div class="ff"><label>Locatie</label><select id="ao-locatie"><option>Speelplaats</option><option>Klas</option><option>Sportzaal</option><option>Gang / trap</option><option>Keuken / refter</option><option>Woon-werkverkeer</option><option>Schooluitstap</option><option>Andere</option></select></div><div class="ff"><label>Type traject</label><div class="chips"><span class="chip cs" onclick="cSel(this)">Op school</span><span class="chip" onclick="cSel(this)">Woon-werk</span><span class="chip" onclick="cSel(this)">Schooluitstap</span></div></div></div>
       </div>
@@ -323,7 +324,7 @@ window.addEventListener('message', function(event) {
     <div id="form-EH" class="form-body" style="display:none">
       <div class="alert al-b" style="font-size:12px;margin-bottom:10px">💡 EHBO is voor eerste hulp zonder verdere medische opvolging. Werd de betrokkene doorverwezen naar een arts? Gebruik dan <strong>Arbeidsongeval</strong> (personeelslid) of <strong>Leerlingongeval</strong> (leerling).</div>
       <div class="fsec"><div class="fsec-t">EHBO-registratie</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="10:00"></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="10:00"></div></div>
         <div class="frow"><div class="ff"><label>Naam betrokkene</label><input type="text" placeholder="Voornaam Naam"><div class="fnote">🔒 Persoonsgegevens — beveiligd</div></div><div class="ff"><label>Hoedanigheid</label><select><option>Personeelslid</option><option>Leerling</option><option>Bezoeker</option></select></div></div>
         <div class="frow"><div class="ff"><label>Aard / reden</label><select><option value="">— Kies type —</option><optgroup label="Letsel"><option>Snijwonde / schaafwonde</option><option>Kneuzing / verstuiking</option><option>Breuk (vermoeden)</option><option>Brandwonde</option><option>Oogletsel</option><option>Hoofdletsel / hersenschudding</option><option>Tandletsel</option><option>Andere verwonding</option></optgroup><optgroup label="Medische toestand"><option>Onwel / flauwte</option><option>Steek insect / allergische reactie</option><option>Ademhalingsproblemen</option><option>Diabetes / hypoglycemie</option><option>Epilepsie / toeval</option><option>Hartproblemen</option><option>Astma-aanval</option><option>Andere medische toestand</option></optgroup></select></div></div>
         <div class="frow"><div class="ff"><label>Omschrijving / EHBO-handelingen</label><textarea placeholder="Welke eerste hulp is verleend? Wat was de aanleiding?"></textarea></div></div>
@@ -357,7 +358,7 @@ window.addEventListener('message', function(event) {
     <div id="form-LO" class="form-body" style="display:none">
       <div class="alert al-a">⚠️ Ouders moeten binnen 24u verwittigd worden. Bij medische tussenkomst is een verzekeringsmelding vereist.</div>
       <div class="fsec"><div class="fsec-t">Leerlinggegevens</div>
-        <div class="frow"><div class="ff"><label>School / klas</label><input type="text" placeholder="bv. Het Kiezeltje — 3A"></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="11:00"></div></div>
+        <div class="frow"><div class="ff"><label>School / klas</label><input type="text" placeholder="bv. Centrumschool — 3A"></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="11:00"></div></div>
         <div class="frow"><div class="ff"><label>Naam leerling</label><input type="text" placeholder="Voornaam Naam"><div class="fnote">🔒 Minderjarige — extra GDPR-bescherming (art. 8 AVG)</div></div><div class="ff"><label>Geboortejaar</label><input type="number" placeholder="bv. 2016" min="2000" max="2024"></div></div>
         <div class="frow"><div class="ff"><label>Omschrijving van het incident</label><textarea placeholder="Hoe is het incident ontstaan?"></textarea></div></div>
         <div class="frow"><div class="ff"><label>Aard van het letsel</label><select><option value="">— Kies type —</option><optgroup label="Letsel"><option>Schaafwonde / snijwonde</option><option>Kneuzing / verstuiking</option><option>Breuk (vermoeden)</option><option>Tandletsel</option><option>Hoofdletsel / hersenschudding</option><option>Oogletsel</option><option>Brandwonde</option></optgroup><optgroup label="Medische toestand"><option>Onwel / flauwte</option><option>Steek insect / allergische reactie</option><option>Ademhalingsproblemen</option><option>Diabetes / hypoglycemie</option><option>Epilepsie / toeval</option><option>Hartproblemen</option><option>Astma-aanval</option></optgroup><option>Andere</option></select></div><div class="ff"><label>Medische tussenkomst</label><div class="chips"><span class="chip cs" onclick="cSel(this)">Nee / EHBO</span><span class="chip" onclick="cSel(this)">Huisarts</span><span class="chip" onclick="cSel(this)">Hospitaal</span></div></div></div>
@@ -386,7 +387,7 @@ window.addEventListener('message', function(event) {
     <!-- FORM RI -->
     <div id="form-RI" class="form-body" style="display:none">
       <div class="fsec"><div class="fsec-t">Risico-melding</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Locatie (nauwkeurig)</label><input type="text" placeholder="bv. gang 2e verdiep, sportzaal..."></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Locatie (nauwkeurig)</label><input type="text" placeholder="bv. gang 2e verdiep, sportzaal..."></div></div>
         <div class="frow"><div class="ff"><label>Omschrijving van het risico</label><textarea placeholder="Beschrijf de gevaarlijke situatie zo nauwkeurig mogelijk..."></textarea></div></div>
         <div class="frow"><div class="ff"><label>Ernst</label><div class="chips"><span class="chip" onclick="cSel(this)">Laag</span><span class="chip cs" onclick="cSel(this)">Gemiddeld</span><span class="chip" onclick="cSel(this)">Hoog</span><span class="chip cr" onclick="cSel(this)">Kritiek</span></div></div><div class="ff"><label>Onmiddellijke actie genomen?</label><div class="chips"><span class="chip cs" onclick="cSel(this)">Nee</span><span class="chip" onclick="cSel(this)">Ja</span></div></div></div>
         <div class="frow"><div class="ff"><label>Foto</label><div class="upz" onclick="document.getElementById('file-ri').click()"><p>📎 Foto toevoegen</p><small>JPG of PNG — max 10 MB</small></div><div id="fri"></div></div></div>
@@ -398,7 +399,7 @@ window.addEventListener('message', function(event) {
     <div id="form-welzijn" class="form-body" style="display:none">
       <div class="alert al-pk">🔒 Vertrouwelijke melding — enkel zichtbaar voor directie en aangewezen zorgcoördinator van jouw school.</div>
       <div class="fsec"><div class="fsec-t">Welzijnsmelding</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Type welzijnsmelding</label><select><option>Pestgedrag</option><option>Psychosociaal / burn-out</option><option>Grensoverschrijdend gedrag (GOG)</option></select></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Type welzijnsmelding</label><select><option>Pestgedrag</option><option>Psychosociaal / burn-out</option><option>Grensoverschrijdend gedrag (GOG)</option></select></div></div>
         <div class="frow"><div class="ff"><label>Anonieme situatiebeschrijving</label><textarea placeholder="Beschrijf de situatie. Vermijd namen in dit veld."></textarea></div></div>
         <div class="frow"><div class="ff"><label>Identiteit betrokkene (strikt vertrouwelijk)</label><input type="text" placeholder="Naam betrokkene"><div class="fnote">🔒 Strikt vertrouwelijk — enkel directie en vertrouwenspersoon</div></div><div class="ff"><label>Toewijzing</label><div style="font-size:11px;color:var(--muted);padding:7px 9px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);line-height:1.5">🔒 Je melding wordt vertrouwelijk doorgestuurd naar de vertrouwenspersoon van jouw school.</div></div></div>
       </div>
@@ -411,7 +412,7 @@ window.addEventListener('message', function(event) {
     <!-- FORM INCIDENT -->
     <div id="form-AG" class="form-body" style="display:none">
       <div class="fsec"><div class="fsec-t">Incidentgegevens</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="15:30"></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Datum</label><input type="date"></div><div class="ff"><label>Tijdstip</label><input type="time" value="15:30"></div></div>
         <div class="frow"><div class="ff"><label>Type incident</label><div class="chips"><span class="chip cs" onclick="cSel(this)">Verbale agressie</span><span class="chip" onclick="cSel(this)">Fysieke agressie</span><span class="chip" onclick="cSel(this)">Bedreiging</span><span class="chip" onclick="cSel(this)">Vandalisme</span><span class="chip" onclick="cSel(this)">Ongepast gedrag</span></div></div></div>
         <div class="frow"><div class="ff"><label>Feitelijke omschrijving</label><textarea placeholder="Beschrijf het incident objectief en feitelijk..."></textarea></div></div>
         <div class="frow"><div class="ff"><label>Dader — hoedanigheid</label><input type="text" placeholder="bv. ouder van leerling, bezoeker..."><div class="fnote">🔒 Enkel hoedanigheid — naam enkel indien nodig voor PV</div></div><div class="ff"><label>Betrokken medewerker</label><input type="text" placeholder="Naam personeelslid"><div class="fnote">🔒 Persoonsgegevens — beveiligd</div></div></div>
@@ -426,7 +427,7 @@ window.addEventListener('message', function(event) {
     <div id="form-ES" class="form-body" style="display:none">
       <div class="alert al-r">🆘 <strong>Escalatie — directie, preventieadviseur en zorgcoördinator worden onmiddellijk verwittigd bij indiening.</strong></div>
       <div class="fsec"><div class="fsec-t">Urgente melding</div>
-        <div class="frow"><div class="ff"><label>School</label><select><option>Het Kiezeltje</option><option>De Kei</option><option>'t Mulderke</option></select></div><div class="ff"><label>Tijdstip (nu)</label><input type="time" id="es-t"></div></div>
+        <div class="frow"><div class="ff"><label>School</label><select><option>Centrumschool — Lijsterstraat</option><option>Centrumschool — Stationsstraat</option><option>Kouterschool</option><option>School Ter Elst</option></select></div><div class="ff"><label>Tijdstip (nu)</label><input type="time" id="es-t"></div></div>
         <div class="frow"><div class="ff"><label>Korte omschrijving van de crisissituatie</label><textarea placeholder="Wat is er aan de hand? Beschrijf in 2-3 zinnen..." style="min-height:70px"></textarea></div></div>
         <div class="frow"><div class="ff"><label>Betrokken personen</label><input type="text" placeholder="bv. 1 medewerker, ouder van leerling..."></div><div class="ff"><label>Politie al verwittigd?</label><div class="chips"><span class="chip cr" onclick="cSel(this)">Nee — bel nu 101</span><span class="chip" onclick="cSel(this)">Ja</span></div></div></div>
       </div>
@@ -486,9 +487,9 @@ window.addEventListener('message', function(event) {
 </div>
 <script>
 const CONFIG = {
-  clientId: '08dcc1b5-6041-4e67-ba6f-14650d4e6e62',
+  clientId: '481e8cb4-58ca-49b1-bb8b-5b02cbb45b4c',
   tenantId: '655d15e1-e5fc-4868-8462-8463dc0ff014',
-  redirectUri: 'https://lon-ka.github.io/LON-Meldpunt/',
+  redirectUri: 'https://lon-ka.github.io/LON-Meldpunt-2026/',
   siteId: 'londerwijs.sharepoint.com,78590f95-305f-4206-a4d1-c142b7fdf028,e0158228-22a6-4225-87dc-fe7d619ae7e4',
   lists: {
     veiligheid_csl: '90fc919d-84bd-4f45-8706-1a0a7815b06c',
@@ -506,20 +507,22 @@ const CONFIG = {
     beheerders:     'a765896f-09d7-4c15-8d76-3fe5303ebaac',
   },
   scholen: [
-    { sleutel:'hk', naam:'Het Kiezeltje' },
-    { sleutel:'dk', naam:'De Kei' },
-    { sleutel:'tm', naam:"'t Mulderke" },
+    { sleutel:'csl', naam:'Centrumschool — Lijsterstraat' },
+    { sleutel:'css', naam:'Centrumschool — Stationsstraat' },
+    { sleutel:'ko',  naam:'Kouterschool' },
+    { sleutel:'te',  naam:'School Ter Elst' },
   ],
   beheerUrl: 'https://lon-ka.github.io/LON-Meldpunt/beheer.html',
-  org: 'KA-Meldpunt',
+  org: 'LON-Meldpunt',
   ritaEmail: 'secretariaatlonka@centrumschool.londerzeel.be',
   beheerUrl: 'https://lon-ka.github.io/LON-Meldpunt/beheer.html',
-  org: 'KA-Meldpunt',
+  org: 'LON-Meldpunt',
   ritaEmail: 'secretariaatlonka@centrumschool.londerzeel.be',
   directieEmails: {
-    hk: 'directie@londerwijs.be',
-    dk: 'directie@londerwijs.be',
-    tm: 'directie@londerwijs.be',
+    csl: 'directie@londerwijs.be',
+    css: 'directie@londerwijs.be',
+    ko:  'directie@londerwijs.be',
+    te:  'directie@londerwijs.be',
   },
 };
 
@@ -570,7 +573,7 @@ function initApp(acc) {
 
 async function logout() { await msalApp.logoutRedirect({ postLogoutRedirectUri: CONFIG.redirectUri }); }
 function showError(msg) {
-  console.error('KA-Meldpunt:', msg);
+  console.error('LON-Meldpunt:', msg);
   // Toon fout als overlay boodschap
   const existing = document.getElementById('meldpunt-error-msg');
   if (existing) { existing.textContent = msg; existing.style.display = 'flex'; return; }
@@ -582,7 +585,7 @@ function showError(msg) {
 }
 
 function showView(v) {
-  // Mapping naar KA-Meldpunt's eigen show() functie
+  // Mapping naar LON-Meldpunt's eigen show() functie
   if (v === 'login') { document.getElementById('login-wrap').style.display = 'flex'; document.getElementById('app').style.display = 'none'; }
   else if (v === 'app') { document.getElementById('login-wrap').style.display = 'none'; document.getElementById('app').style.display = 'flex'; }
 }
@@ -779,7 +782,7 @@ async function doSubmit(prefix, pijler) {
       var vpData = await graphGet('/sites/' + CONFIG.siteId + '/lists/' + CONFIG.lists.beheerders + '/items?$expand=fields&$top=100');
       var vpItem = vpData.value.find(function(i){ return i.fields.Rol === 'vertrouwenspersoon' && (i.fields.School === school || !i.fields.School || i.fields.School === 'alle') && i.fields.Actief !== false; });
       if (vpItem && vpItem.fields.Email) {
-        var vpBody = '[VERTROUWELIJK] Nieuwe welzijnsmelding ingediend via KA-Meldpunt.\n\nReferentie: ' + ref + '\nSchool: ' + schoolNaam(school) + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\n\nRaadpleeg het beheerspaneel voor de details:\nhttps://lon-ka.github.io/LON-Meldpunt/beheer.html\n\nDit bericht is strikt vertrouwelijk.';
+        var vpBody = '[VERTROUWELIJK] Nieuwe welzijnsmelding ingediend via LON-Meldpunt.\n\nReferentie: ' + ref + '\nSchool: ' + schoolNaam(school) + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\n\nRaadpleeg het beheerspaneel voor de details:\nhttps://lon-ka.github.io/LON-Meldpunt/beheer.html\n\nDit bericht is strikt vertrouwelijk.';
         await graphPost('/me/sendMail', { message:{ subject:'[Vertrouwelijk] Nieuwe welzijnsmelding — ' + schoolNaam(school), body:{contentType:'Text',content:vpBody}, toRecipients:[{emailAddress:{address:vpItem.fields.Email}}] }, saveToSentItems:false });
       }
     } catch(e) { console.error('VP e-mail fout:', e.message); }
@@ -787,7 +790,7 @@ async function doSubmit(prefix, pijler) {
   // Bevestigingsmail naar melder bij welzijn
   if (prefix === 'WE' && huidigUser && huidigUser.username) {
     try {
-      var wbBody = 'Beste ' + (huidigUser.name||'') + ',\n\nJe vertrouwelijke welzijnsmelding werd succesvol ingediend.\n\nReferentie: ' + ref + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\n\nJe melding werd vertrouwelijk doorgestuurd naar de vertrouwenspersoon van jouw school. Enkel de vertrouwenspersoon heeft toegang tot de inhoud.\n\nMet vriendelijke groeten,\nHet KA-Meldpunt-systeem';
+      var wbBody = 'Beste ' + (huidigUser.name||'') + ',\n\nJe vertrouwelijke welzijnsmelding werd succesvol ingediend.\n\nReferentie: ' + ref + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\n\nJe melding werd vertrouwelijk doorgestuurd naar de vertrouwenspersoon van jouw school. Enkel de vertrouwenspersoon heeft toegang tot de inhoud.\n\nMet vriendelijke groeten,\nHet LON-Meldpunt-systeem';
       await graphPost('/me/sendMail', { message:{ subject:'[Vertrouwelijk] Bevestiging welzijnsmelding ' + ref, body:{contentType:'Text',content:wbBody}, toRecipients:[{emailAddress:{address:huidigUser.username}}] }, saveToSentItems:false });
     } catch(e) {}
   }
@@ -914,7 +917,7 @@ async function boot() {
         window._appBooted = true;
         return;
       }
-      showError('Geen sessie gevonden. Meld aan via het MijnDigiKAntoor portaal.');
+      showError('Geen sessie gevonden. Meld aan via het MijnDigiKantoor portaal.');
       return;
     }
 
