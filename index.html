@@ -131,38 +131,7 @@ tr:last-child td{border-bottom:none}tr:hover td{background:var(--blauw-bg)}
 </style>
 
 <script>
-// Verplicht gebruik via MijnDigiKantoor portaal
-if (window.self === window.top) {
-    document.addEventListener('DOMContentLoaded', function() {
-        document.body.innerHTML = `
-            <div style="display:flex; flex-direction:column; align-items:center;
-                        justify-content:center; height:100vh; font-family:'Segoe UI',sans-serif;
-                        background:#F5F7FA; text-align:center; padding:20px;">
-                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin-bottom:24px;">
-                    <rect width="64" height="64" rx="16" fill="#0F2D4E"/>
-                    <rect x="12" y="12" width="16" height="16" rx="4" fill="#1A6BB5"/>
-                    <rect x="36" y="12" width="16" height="16" rx="4" fill="#2E8B57"/>
-                    <rect x="12" y="36" width="16" height="16" rx="4" fill="#C05A1A"/>
-                    <rect x="36" y="36" width="16" height="16" rx="4" fill="#6B7A8D"/>
-                </svg>
-                <h2 style="margin:0 0 8px; font-size:1.4rem; color:#1C2B3A;">
-                    Toegang via portaal vereist
-                </h2>
-                <p style="margin:0 0 28px; color:#6B7A8D; max-width:360px; line-height:1.5;">
-                    Deze applicatie is enkel beschikbaar via het MijnDigiKantoor portaal.
-                </p>
-                <a href="https://lon-ka.github.io/LON-portaal/"
-                   style="display:inline-flex; align-items:center; gap:10px;
-                          padding:14px 28px; background:#0F1D2E; color:#fff;
-                          text-decoration:none; border-radius:10px; font-weight:600;
-                          font-size:.95rem;">
-                    Naar MijnDigiKAntoor
-                </a>
-            </div>`;
-    });
-}
-</script>
-<script>
+// Verplicht gebruik via MijnDigiKantoor portaal — één blok volstaat
 if (window.self === window.top) {
   document.addEventListener('DOMContentLoaded', function() {
     document.body.innerHTML = `
@@ -182,7 +151,7 @@ if (window.self === window.top) {
         <a href="https://lon-ka.github.io/LON-portaal/"
            style="display:inline-flex;align-items:center;gap:10px;padding:14px 28px;
                   background:#0F1D2E;color:#fff;text-decoration:none;border-radius:10px;font-weight:600;">
-          Naar MijnDigiKAntoor
+          Naar MijnDigiKantoor
         </a>
       </div>`;
   });
@@ -209,7 +178,7 @@ window.addEventListener('message', function(event) {
     <div class="login-ic">🛡</div>
     <div class="login-t">LON-Meldpunt 2026</div>
     <div class="login-s">Digitaal meldpunt voor Scholengroep Londerzeel BaO.<br>Meld aan met jouw Microsoft 365-schoolaccount.</div>
-    <div class="login-scholen">Het Centrumschool · Kouterschool · School Ter Elst</div>
+    <div class="login-scholen">Centrumschool · Kouterschool · School Ter Elst</div>
     <button class="btn btn-p" style="width:100%;justify-content:center;font-size:13px;padding:9px 0" onclick="login()">Aanmelden met Microsoft 365</button>
     <p style="margin-top:12px;font-size:10.5px;color:#aab"><a href="gdpr.html" style="color:var(--blauw-l)">Privacy & GDPR-informatie</a></p>
   </div>
@@ -515,9 +484,6 @@ const CONFIG = {
   beheerUrl: 'https://lon-ka.github.io/LON-Meldpunt/beheer.html',
   org: 'LON-Meldpunt',
   ritaEmail: 'secretariaatlonka@centrumschool.londerzeel.be',
-  beheerUrl: 'https://lon-ka.github.io/LON-Meldpunt/beheer.html',
-  org: 'LON-Meldpunt',
-  ritaEmail: 'secretariaatlonka@centrumschool.londerzeel.be',
   directieEmails: {
     csl: 'directie@londerwijs.be',
     css: 'directie@londerwijs.be',
@@ -556,13 +522,21 @@ async function login() {
 }
 
 function initApp(acc) {
+  if (window._appInitialized) return; // voorkom dubbele initialisatie
+  window._appInitialized = true;
   huidigUser = acc;
   document.getElementById('login-wrap').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   const avTxt = (acc.name||acc.username||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
   document.getElementById('i-av').textContent = avTxt;
   document.getElementById('i-naam').textContent = acc.name || acc.username;
+  // Zorg dat dropdown en tekst overeenkomen met de huidige school
+  const sel = document.getElementById('i-school-sel');
+  if (sel) sel.value = huidigSchool;
   document.getElementById('i-school').textContent = schoolNaam(huidigSchool);
+  // Synchroniseer school-form dropdown
+  const sf = document.getElementById('school-form');
+  if (sf) sf.value = huidigSchool;
   // Stel datum in voor escalatietijdstip
   const et = document.getElementById('es-t');
   if (et) et.value = new Date().toTimeString().slice(0,5);
@@ -591,7 +565,13 @@ function showView(v) {
 }
 
 function schoolNaam(s) { const x=CONFIG.scholen.find(c=>c.sleutel===s); return x?x.naam:s; }
-function changeSchool(s) { huidigSchool=s; document.getElementById('i-school').textContent=schoolNaam(s); }
+function changeSchool(s) {
+  huidigSchool=s;
+  document.getElementById('i-school').textContent=schoolNaam(s);
+  // Synchroniseer ook het school-form dropdown in het aangifte-formulier
+  const sf=document.getElementById('school-form');
+  if(sf) sf.value=s;
+}
 
 function show(s) {
   document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
@@ -722,13 +702,17 @@ function addG(id) {
 function addF(id, def) { /* legacy - niet meer gebruikt */ }
 
 async function graphPost(url, body) {
-  const r=await fetch(`https://graph.microsoft.com/v1.0${url}`,{method:'POST',headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t = await getToken();
+  if (!t) throw new Error('Geen geldig token beschikbaar');
+  const r=await fetch(`https://graph.microsoft.com/v1.0${url}`,{method:'POST',headers:{'Authorization':`Bearer ${t}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
   return r.json();
 }
 
 async function graphGet(url) {
-  const r=await fetch(`https://graph.microsoft.com/v1.0${url}`,{headers:{'Authorization':`Bearer ${token}`}});
+  const t = await getToken();
+  if (!t) throw new Error('Geen geldig token beschikbaar');
+  const r=await fetch(`https://graph.microsoft.com/v1.0${url}`,{headers:{'Authorization':`Bearer ${t}`}});
   if(!r.ok) throw new Error(r.status);
   return r.json();
 }
@@ -798,7 +782,7 @@ async function doSubmit(prefix, pijler) {
   // 2b. E-mail naar directie (niet bij welzijn of risico)
   if (directieEmail && prefix !== 'RI' && prefix !== 'WE') {
     try {
-      var dBody = 'Nieuwe melding ingediend via LON-Meldpunt.\n\nReferentie: ' + ref + '\nType: ' + prefix + '\nSchool: ' + schoolNaam(school) + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\nIngediend door: ' + ((huidigUser && huidigUser.name) || '—') + '\n\nBeheerspaneel: https://lon-ka.github.io/LON-Meldpunt-2026/beheer.html\n(Kopieer en plak de URL indien de link niet werkt.)';
+      var dBody = 'Nieuwe melding ingediend via LON-Meldpunt.\n\nReferentie: ' + ref + '\nType: ' + prefix + '\nSchool: ' + schoolNaam(school) + '\nDatum: ' + now.toLocaleDateString('nl-BE') + '\nIngediend door: ' + ((huidigUser && huidigUser.name) || '—') + '\n\nBeheerspaneel: https://lon-ka.github.io/LON-Meldpunt/beheer.html\n(Kopieer en plak de URL indien de link niet werkt.)';
       await graphPost('/me/sendMail', { message:{ subject:'[LON-Meldpunt] Nieuwe melding: ' + prefix + ' — ' + schoolNaam(school), body:{contentType:'Text',content:dBody}, toRecipients:[{emailAddress:{address:directieEmail}}] }, saveToSentItems:false });
     } catch(e) {}
   }
@@ -806,7 +790,7 @@ async function doSubmit(prefix, pijler) {
   // 3. CC naar Rita (niet bij welzijn of risico)
   if (prefix !== 'RI' && prefix !== 'WE') {
     try {
-      var rBody = 'CC melding via LON-Meldpunt.\n\nReferentie: ' + ref + '\nType: ' + prefix + '\nSchool: ' + schoolNaam(school) + '\nIngediend door: ' + ((huidigUser && huidigUser.name) || '—') + '\n\nBeheerspaneel: https://lon-ka.github.io/LON-Meldpunt-2026/beheer.html';
+      var rBody = 'CC melding via LON-Meldpunt.\n\nReferentie: ' + ref + '\nType: ' + prefix + '\nSchool: ' + schoolNaam(school) + '\nIngediend door: ' + ((huidigUser && huidigUser.name) || '—') + '\n\nBeheerspaneel: https://lon-ka.github.io/LON-Meldpunt/beheer.html';
       await graphPost('/me/sendMail', { message:{ subject:'[LON-Meldpunt] CC: ' + prefix + ' — ' + schoolNaam(school), body:{contentType:'Text',content:rBody}, toRecipients:[{emailAddress:{address:'secretariaatlonka@centrumschool.londerzeel.be'}}] }, saveToSentItems:false });
     } catch(e) {}
   }
